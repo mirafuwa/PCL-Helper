@@ -24,14 +24,14 @@ class GuiWorkflowTest {
   await (Task)window.GetType().GetMethod("Scan",Private).Invoke(window,new object[]{new[]{root},false});
   await Idle();Assert(list.Items.Count==4,"Directory discovery did not populate all four executables");
   var version=window.GetType().Assembly.GetType("PclHelper.AppVersion").GetField("Name").GetRawConstantValue().ToString();
-  Assert(window.Title=="PCL-Helper "+version&&((TextBlock)content.FindName("Version")).Text=="版本号："+version+" by Project TRM","GUI version mismatch");
+  Assert(window.Title=="PCL-Helper "+version&&((TextBlock)content.FindName("Version")).Text=="版本号："+version+" by Mirafuwa","GUI version mismatch");
   Assert(window.Icon!=null&&((Image)content.FindName("BrandLogo")).Source!=null,"Window icon or header logo missing");
   Assert(content.FindName("EnableAll")==null&&content.FindName("RestoreAll")==null&&content.FindName("ClearSelection")==null,"Removed buttons are still present");
   Assert(content.FindName("FindAll")==null&&(string)((Button)content.FindName("Find")).Content=="快速扫描","Full disk scan remains in the UI");
   var toggle=(Button)content.FindName("ToggleSelection");Assert((string)toggle.Content=="全不选","Initial selection label is incorrect");
   var footer=(WrapPanel)content.FindName("BrandLinks");Assert(footer.Children.Count==7,"Website/social/community buttons missing");
-  Assert(footer.Children.OfType<Button>().First().ToolTip.ToString()=="https://www.turingmirror.com/","Official website URL mismatch");
-  var community=(Window)window.GetType().GetMethod("CreateCommunityWindow",Private).Invoke(window,null);community.Show();community.UpdateLayout();Assert(community.Title=="图灵镜 QQ 社群"&&Descendant<Image>(community).Source!=null,"Community QR window missing");community.Close();
+  Assert(footer.Children.OfType<Button>().First().ToolTip.ToString()=="https://www.mirafuwa.com/","Official website URL mismatch");
+  var community=(Window)window.GetType().GetMethod("CreateCommunityWindow",Private).Invoke(window,null);community.Show();community.UpdateLayout();Assert(community.Title=="Mirafuwa QQ 社群"&&Descendant<Image>(community).Source!=null,"Community QR window missing");community.Close();
   var items=list.Items.Cast<object>().ToArray();var pcl=items.Where(x=>Property(x,"Kind").ToString()=="Pcl"&&Property(x,"Name").ToString()!="PCL-broken.exe").ToArray();
   var broken=items.Single(x=>Property(x,"Name").ToString()=="PCL-broken.exe");var hmcl=items.Single(x=>Property(x,"Kind").ToString()=="Hmcl");
   var expected=Hash(original);var hmclPath=Property(hmcl,"FullPath").ToString();var hmclHash=Hash(hmclPath);

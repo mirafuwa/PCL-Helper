@@ -42,4 +42,4 @@ PCL 和 HMCL 统一使用“启动所选”。启动 HMCL 时自动附带恢复�
 
 详细验证结果见 [v2-verification.md](v2-verification.md)。
 
-图灵镜 LOGO、软件图标、底部官网和社媒入口、QQ 社群二维码见 [branding.md](branding.md)。
+Mirafuwa LOGO、软件图标、底部官网和社媒入口、QQ 社群二维码见 [branding.md](branding.md)。
